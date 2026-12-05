@@ -1,0 +1,231 @@
+/* =========================================================
+   Responsive rules — tablets, phones, large screens
+   ========================================================= */
+
+/* Large desktop */
+@media (min-width:1600px){
+  .wrap{max-width:1360px}
+  .foot-grid,.copy{max-width:1360px}
+}
+
+/* Laptop & below */
+@media (max-width:1100px){
+  .home-hero{grid-template-columns:minmax(0,1fr)}
+  .home-hero .deity-col{height:auto;padding:2rem .5rem 1rem}
+  .home-hero .card-col{padding:1rem 2rem 4rem;justify-content:center}
+  .history-grid,.deity-row,.location-grid,.contact-layout{grid-template-columns:minmax(0,1fr);gap:3rem}
+  .deity-row.flip .deity-img{order:0}
+  .deity-img .frame{height:520px}
+  .pooja-grid{grid-template-columns:minmax(0,1fr)}
+  .pooja-grid .p-img,.pooja-grid .p-copy,.pooja-grid.rev .p-img,.pooja-grid.rev .p-copy{grid-column:1 / -1;order:0}
+  .pooja-grid .p-img .frame{height:440px}
+}
+
+/* Tablet */
+@media (max-width:860px){
+  .temple-banner{padding-block:.95rem}
+  .home-hero .deity-col{min-height:100vh;min-height:100svh;padding:1rem .35rem}
+  .home-hero .hero-deity{width:min(100%,740px)}
+  .temple-banner .banner-horse{display:none}
+  .temple-banner p{font-weight:700}
+  .temple-banner .brand-mark{
+    width:clamp(22px,5.5vw,64px);
+    height:clamp(19px,4.7vw,54px);
+  }
+  .nav--mobile-only{display:block}
+  .nav.has-menu-toggle{
+    inset-inline:auto max(1rem,env(safe-area-inset-right,0px));
+    margin:0;
+    width:52px;
+    max-width:none;
+  }
+  .nav.has-menu-toggle.is-hidden:not(:focus-within){
+    opacity:1;
+    pointer-events:auto;
+  }
+  .nav.has-menu-toggle::before,.nav.has-menu-toggle::after{display:none}
+  .nav-toggle{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    width:52px;
+    height:52px;
+    padding:0;
+    border:1px solid var(--turmeric);
+    border-radius:50%;
+    background:var(--maroon);
+    color:var(--turmeric);
+    box-shadow:0 9px 18px rgba(33,27,24,.24);
+    cursor:pointer;
+  }
+  .nav-toggle:hover,.nav-toggle:focus-visible{color:#fff}
+  .nav-toggle span{width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .25s}
+  .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(6px) rotate(45deg)}
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6px) rotate(-45deg)}
+  .nav.has-menu-toggle .nav-links{
+    position:absolute;
+    right:0;
+    bottom:calc(100% + .65rem);
+    display:grid;
+    justify-content:stretch;
+    width:min(15rem,calc(100vw - 2.5rem));
+    max-height:calc(100dvh - 6rem - env(safe-area-inset-bottom,0px));
+    overflow:auto;
+    padding:.4rem .75rem;
+    border-radius:1.15rem;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(.4rem);
+    transition:opacity .25s,transform .25s,visibility .25s;
+  }
+  .nav.has-menu-toggle .nav-toggle[aria-expanded="true"] + .nav-links{opacity:1;visibility:visible;transform:none}
+  .nav.has-menu-toggle .nav-links a{justify-content:flex-start;padding-inline:.5rem}
+  .wrap.photo-credits{padding-block:3rem 5rem}
+  .info-list li > :last-child{min-width:0;overflow-wrap:anywhere}
+  .wrap{padding:0 1.4rem}
+  .section{padding:4.5rem 0}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > div:first-child{grid-column:1 / -1}
+  .spec-track{display:grid;grid-template-columns:minmax(0,1fr);overflow:visible}
+  .spec-progress{display:none}
+  .spec-item .frame{height:240px}
+  .deity-img .frame.arch{border-radius:200px 200px 6px 6px}
+  .deity-img .frame{height:440px}
+  .deity-img .frame.round{width:min(380px,100%)}
+  .deity-num{font-size:4rem}
+  .leaf{padding:2rem 1.6rem}
+  .pooja-hero-full{height:78vh}
+  .pooja-hero-copy{top:42%;bottom:auto;transform:translateY(-50%)}
+  .contact-panel{padding:2.2rem 1.6rem}
+  .contact-stage{align-items:flex-start;padding:2rem 0 3.5rem;background:var(--charcoal)}
+  .contact-intro h1{font-size:clamp(.95rem,4.6vw,2rem);white-space:nowrap}
+  .contact-stage .bg,.contact-stage::after{display:none}
+  .cal-table th:nth-child(3),.cal-table td:nth-child(3){display:none}
+  .index-rail{display:none}
+  .history-card{padding:2.2rem 1.8rem}
+  .history-card h3{font-size:1.5rem}
+}
+
+/* Phone */
+@media (max-width:560px){
+  body{font-size:15px;overflow-wrap:anywhere}
+  .wrap{padding:0 1.1rem}
+  .home-hero .card-col{padding:.5rem 1.1rem 3rem}
+  .history-card{padding:1.8rem 1.4rem}
+  .history-card::before{inset:8px}
+  .history-text .big-ta{font-size:2.6rem}
+  .fact-row{gap:1.4rem}
+  .fact-row b{font-size:1.8rem}
+  .spec-track{gap:1.2rem;padding:0 1.1rem}
+  .spec-body{padding:1.4rem 1.3rem 1.6rem}
+  .map-box{min-height:300px}
+  .address-panel{padding:2rem 1.4rem}
+  .deity-row{min-height:auto}
+  .deity-img .frame{height:360px}
+  .deity-img .frame.arch{border-radius:160px 160px 6px 6px}
+  .deity-img .frame.round{width:min(300px,90%)}
+  .deity-copy h2{font-size:1.9rem}
+  .leaf-title{font-size:1.05rem}
+  .leaf-body p{font-size:.95rem;line-height:1.85}
+  .pooja-hero-full{height:72vh;min-height:480px}
+  .pooja-hero-copy h1{font-size:2.5rem}
+  .pooja-chapter{padding:4.5rem 0}
+  .pooja-grid .p-img .frame{height:320px}
+  .pooja-num{font-size:6rem}
+  .p-stamp{width:88px;height:88px;font-size:.8rem;right:-.4rem;bottom:-.8rem}
+  .p-meta{grid-template-columns:1fr}
+  .cal-table{font-size:.88rem}
+  .cal-table td,.cal-table th{padding:.8rem .4rem}
+  .cal-table th:nth-child(2),.cal-table td:nth-child(2){display:none}
+  .contact-panel{padding:1.8rem 1.3rem}
+  .info-list li{grid-template-columns:38px 1fr;gap:.8rem}
+  .info-ico{width:38px;height:38px}
+  .contact-actions .btn{flex:1 1 auto;justify-content:center}
+  .contact-map{height:240px}
+  .foot-grid{grid-template-columns:1fr}
+  .site-footer{padding:3.2rem 1.2rem calc(6rem + env(safe-area-inset-bottom, 0px))}
+  .copy{flex-direction:column}
+  .btn{padding:.8rem 1.3rem}
+}
+
+/* Touch devices: avoid hover-only affordances */
+@media (hover:none){
+  .spec-item:hover{transform:none}
+}
+
+@media (max-width:420px){
+  .nav:not(.has-menu-toggle) .nav-links{display:grid;grid-template-columns:repeat(2,1fr);column-gap:1rem}
+}
+
+.home-hero .hero-devotional-art{display:none}
+
+@media (max-width:767px){
+  .home-hero .deity-col{isolation:isolate;overflow:hidden}
+  .home-hero .deity-col .halo{
+    z-index:0;
+    width:min(94vw,68svh);
+    background:radial-gradient(circle,rgba(232,184,74,.23),rgba(232,184,74,.08) 46%,transparent 72%);
+    filter:none;
+    pointer-events:none;
+    animation:hero-aura-breathe 8s ease-in-out infinite alternate;
+  }
+  .home-hero .hero-devotional-art{
+    display:grid;
+    position:absolute;
+    inset:0;
+    z-index:1;
+    place-items:center;
+    pointer-events:none;
+  }
+  .home-hero .hero-mandala,.home-hero .hero-flower{
+    fill:none;
+    stroke:#ae7518;
+    stroke-width:1;
+  }
+  .home-hero .hero-mandala{
+    width:min(96vw,73svh);
+    opacity:.16;
+    animation:hero-mandala-turn 60s linear infinite;
+  }
+  .home-hero .hero-flower{
+    position:absolute;
+    width:clamp(26px,8vw,42px);
+    left:50%;
+    transform:translateX(-50%);
+    opacity:.21;
+  }
+  .home-hero .hero-flower--top{top:12%}
+  .home-hero .hero-flower--bottom{bottom:10%;rotate:180deg}
+  .home-hero .hero-petals{position:absolute;inset:0}
+  .home-hero .hero-petals span{
+    position:absolute;
+    top:var(--petal-top);
+    left:var(--petal-left);
+    width:9px;
+    height:13px;
+    border-radius:80% 10% 80% 20%;
+    background:#b67b30;
+    opacity:.14;
+    animation:hero-petal-float var(--petal-time,10s) ease-in-out var(--petal-delay,0s) infinite alternate;
+  }
+  .home-hero .hero-petals span:nth-child(1){--petal-top:22%;--petal-left:17%;--petal-delay:-2s}
+  .home-hero .hero-petals span:nth-child(2){--petal-top:18%;--petal-left:77%;--petal-time:12s;--petal-delay:-5s}
+  .home-hero .hero-petals span:nth-child(3){--petal-top:32%;--petal-left:87%;--petal-delay:-8s}
+  .home-hero .hero-petals span:nth-child(4){--petal-top:68%;--petal-left:9%;--petal-time:13s;--petal-delay:-4s}
+  .home-hero .hero-petals span:nth-child(5){--petal-top:80%;--petal-left:23%;--petal-delay:-6s}
+  .home-hero .hero-petals span:nth-child(6){--petal-top:78%;--petal-left:77%;--petal-time:11s;--petal-delay:-3s}
+  .home-hero .hero-deity{z-index:2;animation:none}
+
+  @keyframes hero-mandala-turn{to{transform:rotate(1turn)}}
+  @keyframes hero-aura-breathe{
+    from{transform:scale(.94);opacity:.72}
+    to{transform:scale(1.05);opacity:1}
+  }
+  @keyframes hero-petal-float{
+    from{transform:translate(-3px,8px) rotate(-20deg);opacity:.10}
+    to{transform:translate(8px,-13px) rotate(45deg);opacity:.19}
+  }
+}

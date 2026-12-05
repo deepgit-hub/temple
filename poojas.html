@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>பூஜைகள் · ஸ்ரீ முனீஸ்வரன் திருக்கோயில் (SAMPLE)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+Tamil:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="poojas">
+
+<header class="site-header">
+  <a class="temple-banner" href="index.html">
+    <img class="banner-horse banner-horse--left" src="assets/icons/horse-outline.svg" alt="" width="68" height="72">
+    <img class="brand-mark" src="assets/images/nav.png" alt="" width="2172" height="724">
+    <p><span class="temple-honorific">அருள்மிகு</span> ஸ்ரீ முனீஸ்வரன்<br>ஸ்ரீ ரேணுகா பரமேஸ்வரி ஆலயம்</p>
+    <img class="brand-mark" src="assets/images/nav.png" alt="" width="2172" height="724">
+    <img class="banner-horse banner-horse--right" src="assets/icons/horse-outline.svg" alt="" width="68" height="72">
+  </a>
+</header>
+
+<nav class="nav" aria-label="முதன்மை வழிசெலுத்தல்">
+  <button class="nav-toggle" type="button" aria-label="வழிசெலுத்தல் பட்டி" aria-expanded="false" aria-controls="site-nav-links">
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+    <span aria-hidden="true"></span>
+  </button>
+  <ul class="nav-links" id="site-nav-links">
+    <li><a href="index.html">முகப்பு</a></li>
+    <li><a href="deivangal.html">தெய்வங்கள்</a></li>
+    <li><a href="poojas.html">பூஜைகள்</a></li>
+    <li><a href="contact.html">தொடர்புக்கு</a></li>
+  </ul>
+</nav>
+
+<main>
+  <!-- FULL-WIDTH POOJA HERO -->
+  <section class="pooja-hero-full" aria-labelledby="pooja-title">
+    <div class="frame"><img src="temple/2.png" alt="பக்தர்கள் கூடியுள்ள கோயில் மண்டபம்" width="1512" height="1008"></div>
+    <div class="pooja-hero-copy">
+      <div class="eyebrow">Poojas & Spiritual Events</div>
+      <h1 id="pooja-title">பூஜைகளும் ஆன்மிக நிகழ்வுகளும்</h1>
+      <p class="lead" style="margin-top:1.2rem">மாதந்தோறும் நடைபெறும் சிறப்பு வழிபாடுகள், திருவிழாக்கள் மற்றும் நித்திய பூஜைகள். <span class="sample">(SAMPLE)</span></p>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </section>
+
+  <!-- Five sample poojas, rendered by js/main.js as editorial chapters -->
+  <div id="pooja-root"></div>
+
+  <!-- CALENDAR -->
+  <section class="pooja-calendar" aria-labelledby="cal-title">
+    <div class="wrap">
+      <div class="eyebrow" style="color:var(--turmeric)">Calendar</div>
+      <h2 class="h-display" id="cal-title">பூஜை நாட்காட்டி</h2>
+      <p class="lead" style="color:#d8ccb4">அனைத்து நேர விவரங்களும் SAMPLE ஆகும். திருக்கோயில் அறிவிப்பிற்கு ஏற்ப மாற்றப்படலாம்.</p>
+      <table class="cal-table">
+        <thead>
+          <tr><th scope="col">பூஜை</th><th scope="col">நாள்</th><th scope="col">நேரம்</th></tr>
+        </thead>
+        <tbody id="cal-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div>
+      <h4>ஸ்ரீ முனீஸ்வரன் திருக்கோயில்</h4>
+      <p data-sample="temple.address"></p>
+      <div class="socials">
+        <a href="#" data-href="temple.social.facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/></svg></a>
+        <a href="#" data-href="temple.social.instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+        <a href="#" data-href="temple.social.youtube" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M22 8.5a3 3 0 0 0-2-2C18 6 12 6 12 6s-6 0-8 .5a3 3 0 0 0-2 2A31 31 0 0 0 1.5 12 31 31 0 0 0 2 15.5a3 3 0 0 0 2 2C6 18 12 18 12 18s6 0 8-.5a3 3 0 0 0 2-2 31 31 0 0 0 .5-3.5 31 31 0 0 0-.5-3.5zM10 15V9l5 3-5 3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h4>விரைவு இணைப்புகள்</h4>
+      <a href="index.html">முகப்பு</a>
+      <a href="deivangal.html">தெய்வங்கள்</a>
+      <a href="poojas.html">பூஜைகள்</a>
+      <a href="contact.html">தொடர்புக்கு</a>
+      <a href="photo-credits.html">மாதிரிப் புகைப்படங்கள் மற்றும் படக் குறிப்புகள்</a>
+    </div>
+    <div>
+      <h4>தொடர்பு</h4>
+      <p data-sample="temple.phone"></p>
+      <p data-sample="temple.phoneAlt"></p>
+      <p data-sample="temple.email"></p>
+    </div>
+  </div>
+  <div class="copy">
+    <span>© ஸ்ரீ முனீஸ்வரன் திருக்கோயில் · SAMPLE demo</span>
+    <span>Demonstration website — replace sample content in js/main.js</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/main.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

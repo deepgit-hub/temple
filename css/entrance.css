@@ -1,0 +1,176 @@
+.entrance-scroll-lock {
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: stable;
+}
+
+/* The curtain opens directly onto the already visible home hero. */
+.has-temple-entrance .site-header ~ main {
+  animation: none;
+}
+
+.has-temple-entrance :is(.title-big, .title-en) {
+  opacity: 1;
+  transform: none;
+}
+
+.temple-entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  --entrance-duration: 3s;
+}
+
+.temple-entrance[hidden] {
+  display: none;
+}
+
+.entrance-curtain,
+.entrance-curtain::before,
+.entrance-curtain::after {
+  position: absolute;
+  inset-block: 0;
+}
+
+.entrance-curtain {
+  inset-inline: 0;
+}
+
+.entrance-curtain::before,
+.entrance-curtain::after {
+  content: "";
+  width: calc(50% + 1px);
+  background: var(--ivory);
+}
+
+.entrance-curtain::before {
+  left: 0;
+  --exit-direction: -1;
+}
+
+.entrance-curtain::after {
+  right: 0;
+  --exit-direction: 1;
+}
+
+.entrance-emblem {
+  position: relative;
+  width: min(82vw, 70vh, 34rem);
+  width: min(82vw, 70dvh, 34rem);
+  aspect-ratio: 1098 / 1000;
+  visibility: hidden;
+}
+
+.entrance-trisulam {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 56.6%;
+}
+
+.entrance-trisulam--left {
+  --exit-direction: -1;
+  --upright: 42.6deg;
+}
+
+.entrance-trisulam--right {
+  --exit-direction: 1;
+  --upright: -42.6deg;
+}
+
+.entrance-trisulam[hidden] {
+  display: none;
+}
+
+.temple-entrance.is-playing .entrance-emblem {
+  visibility: visible;
+}
+
+.temple-entrance.is-playing .entrance-trisulam {
+  animation: trisulam-exit var(--entrance-duration) both;
+  will-change: transform;
+}
+
+.temple-entrance.is-playing .entrance-curtain::before,
+.temple-entrance.is-playing .entrance-curtain::after {
+  animation: entrance-curtain-open var(--entrance-duration) both;
+  will-change: transform;
+}
+
+@keyframes trisulam-exit {
+  0%, 33.333% {
+    transform: translateX(0) rotate(0);
+    animation-timing-function: cubic-bezier(.55, .02, .42, 1);
+  }
+  83.333% {
+    transform: translateX(calc(var(--exit-direction) * (50vw - 4%))) rotate(var(--upright));
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateX(calc(var(--exit-direction) * (50vw + 100%))) rotate(var(--upright));
+  }
+}
+
+@keyframes entrance-curtain-open {
+  0%, 66.667% {
+    transform: translateX(0);
+    animation-timing-function: cubic-bezier(.45, 0, .25, 1);
+  }
+  100% {
+    transform: translateX(calc(var(--exit-direction) * 100%));
+  }
+}
+
+.temple-entrance--phone .entrance-emblem {
+  width: min(62vw, 47vh, 19rem);
+  width: min(62vw, 47dvh, 19rem);
+  aspect-ratio: 2 / 3;
+}
+
+.temple-entrance--phone .entrance-curtain::before {
+  width: 100%;
+}
+
+.temple-entrance--phone .entrance-curtain::after {
+  content: none;
+}
+
+.temple-entrance--phone.is-playing .entrance-trisulam--phone {
+  transform-origin: center;
+  animation-name: phone-trisulam-exit;
+}
+
+.temple-entrance--phone.is-playing .entrance-curtain::before {
+  animation-name: phone-curtain-open;
+}
+
+@keyframes phone-trisulam-exit {
+  0%, 12% {
+    transform: translateY(0) rotate(0);
+    animation-timing-function: cubic-bezier(.45, 0, .25, 1);
+  }
+  60% {
+    transform: translateY(0) rotate(360deg);
+    animation-timing-function: cubic-bezier(.45, 0, .25, 1);
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+  }
+}
+
+@keyframes phone-curtain-open {
+  0%, 60% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(.45, 0, .25, 1);
+  }
+  100% {
+    transform: translateY(-100vh);
+  }
+}
